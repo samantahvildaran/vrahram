@@ -9,6 +9,7 @@
 - `app-build.zip`: خروجی production اپ مشتری از پوشه `dist`.
 - `database-migrations.zip`: migrationهای مراحل ویژگی، تصویر، کارگاه و اسلاید صفحه اصلی.
 - `vrahram_update_2026_08_11.sql`: نسخه SQL مستقیم همان تغییرات برای اجرا در phpMyAdmin.
+- `vrahram_update_2026_08_11_shared_host.sql`: نسخه سازگار با هاست اشتراکی که به `information_schema` نیاز ندارد.
 
 ## ترتیب انتشار
 
@@ -17,7 +18,7 @@
 3. برای به‌روزرسانی دیتابیس فقط یکی از دو روش زیر را انتخاب کنید:
 
    - روش Laravel: اجرای `php artisan migrate --force`
-   - روش phpMyAdmin: اجرای کامل `vrahram_update_2026_08_11.sql`
+   - روش phpMyAdmin در هاست اشتراکی: اجرای کامل `vrahram_update_2026_08_11_shared_host.sql`
 
    فایل SQL رکورد migrationها را نیز ثبت می‌کند؛ پس بعد از اجرای موفق آن، Laravel همان migrationها را دوباره اجرا نخواهد کرد.
 
