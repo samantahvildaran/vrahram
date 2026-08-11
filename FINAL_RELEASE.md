@@ -8,23 +8,30 @@
 - `panel-build.zip`: خروجی production پنل مدیریت از پوشه `dist`.
 - `app-build.zip`: خروجی production اپ مشتری از پوشه `dist`.
 - `database-migrations.zip`: migrationهای مراحل ویژگی، تصویر، کارگاه و اسلاید صفحه اصلی.
+- `vrahram_update_2026_08_11.sql`: نسخه SQL مستقیم همان تغییرات برای اجرا در phpMyAdmin.
 
 ## ترتیب انتشار
 
 1. از فایل‌ها و دیتابیس production نسخه پشتیبان تهیه کنید.
 2. محتوای `backend-patch.zip` را در ریشه backend جایگزین کنید. فایل `.env.example` فقط مرجع است و نباید جایگزین `.env` شود.
-3. در ریشه backend دستورات زیر را اجرا کنید:
+3. برای به‌روزرسانی دیتابیس فقط یکی از دو روش زیر را انتخاب کنید:
+
+   - روش Laravel: اجرای `php artisan migrate --force`
+   - روش phpMyAdmin: اجرای کامل `vrahram_update_2026_08_11.sql`
+
+   فایل SQL رکورد migrationها را نیز ثبت می‌کند؛ پس بعد از اجرای موفق آن، Laravel همان migrationها را دوباره اجرا نخواهد کرد.
+
+4. در ریشه backend دستورات پاک‌سازی cache را اجرا کنید:
 
 ```bash
 php artisan optimize:clear
-php artisan migrate --force
 php artisan storage:link
 php artisan config:cache
 php artisan route:cache
 ```
 
-4. محتوای `panel-build.zip` را در document root پنل و محتوای `app-build.zip` را در document root اپ مشتری جایگزین کنید.
-5. دسترسی نوشتن PHP به `storage/app/public/products` و `storage/app/public/homepage` بررسی شود.
+5. محتوای `panel-build.zip` را در document root پنل و محتوای `app-build.zip` را در document root اپ مشتری جایگزین کنید.
+6. دسترسی نوشتن PHP به `storage/app/public/products` و `storage/app/public/homepage` بررسی شود.
 
 ## تنظیمات پیامک
 
