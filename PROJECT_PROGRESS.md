@@ -188,3 +188,33 @@ Seeder در production با متغیرهای `VRAHRAM_SUPER_ADMIN_*` قابل ov
 تنظیم تولید سریال: local بدون worker تولید را فوری انجام می‌دهد. در production مقدار `VRAHRAM_BATCH_GENERATION_ASYNC=true` است و worker باید مطابق `DEPLOYMENT.md` دائمی باشد.
 
 Dev serverها را Codex اجرا نکند؛ کاربر آن‌ها را مدیریت می‌کند.
+
+## Customer Home / Content Improvements
+
+- [x] Compact Hero slider
+- [x] Slider previous/next controls
+- [x] Slider indicators
+- [x] Remove three old cards below Hero
+- [x] Latest products replaces old three-card section
+- [x] Latest products uses real API
+- [x] Products link to details
+- [x] Iran agency map
+- [x] Active agency locations from API
+- [x] Responsive agency section
+- [x] Public active-agencies API
+- [x] About Us admin management
+- [x] About Us customer page
+- [x] Contact Us admin management
+- [x] Contact Us customer page
+- [x] Customer navigation updates
+- [x] Customer App build passes
+- [x] Panel build passes if changed
+- [ ] Backend tests pass if changed
+
+### Agent Handoff
+
+- تغییرات Customer App: `vrahram-app/src/App.tsx` — اسلایدر کم‌ارتفاع با کنترل، محصولات جدید از `GET /api/app/products?per_page=4`، نمایندگان، و routeهای `/agencies`، `/about` و `/contact`.
+- تغییرات Backend: migration `2026_08_12_000014_add_public_location_fields_to_agencies.php` اجرا شد؛ فیلدهای `province`، `city` و `phone` به نمایندگی افزوده شد. APIهای جدید `GET /api/app/agencies` (فقط نمایندگی فعال و داده عمومی) و `GET /api/app/content/{about|contact}` هستند.
+- تغییرات Panel: `src/pages/content/PublicContentPage.tsx` و منو/routeهای محتوای «درباره ما» و «تماس با ما»؛ فرم نمایندگی اکنون موقعیت، تلفن و آدرس را مدیریت می‌کند.
+- Verification: build اپ مشتری PASS؛ build پنل PASS؛ migration PASS؛ syntax و route audit Backend PASS. `php artisan test` فعلاً PASS نیست: ۱۹ تست قدیمی هنوز endpoint حذف‌شده‌ی `/api/vrahram/*` را صدا می‌زنند و باید در کار باقی‌مانده‌ی Admin/Agency Isolation Refactor به `/api/admin/*` یا `/api/agency/*` مهاجرت کنند.
+- اولین کار باقی‌مانده: مهاجرت testهای قدیمیِ namespace `/api/vrahram/*` طبق context ادمین/نمایندگی و اجرای مجدد کل suite.
