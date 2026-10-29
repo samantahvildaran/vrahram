@@ -1,0 +1,17 @@
+Options -Indexes
+RewriteEngine On
+
+# Never expose Laravel environment, dependency, or test files when a shared
+# host points the subdomain at the project root instead of /public.
+<FilesMatch "^(\.env|artisan|composer\.(json|lock)|phpunit\.xml)$">
+    Require all denied
+</FilesMatch>
+# `storage` is intentionally not blocked: /storage is rewritten below to
+# public/storage, which is Laravel's explicit public-files symlink.
+RewriteRule ^(?:app|bootstrap|config|database|deployment|resources|routes|tests|vendor)/ - [F,L,NC]
+
+# Avoid a rewrite loop when the request already targets public/.
+RewriteRule ^public/ - [L]
+
+# Use Laravel's public front controller and static assets.
+RewriteRule ^(.*)$ public/$1 [L]

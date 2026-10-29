@@ -1,0 +1,2 @@
+export type ClassValue=string|number|false|null|undefined|Record<string,boolean|undefined>|ClassValue[];
+export function cn(...inputs:ClassValue[]):string{const out:string[]=[];const add=(v:ClassValue)=>{if(!v)return;if(typeof v==='string'||typeof v==='number')out.push(String(v));else if(Array.isArray(v))v.forEach(add);else Object.entries(v).forEach(([k,on])=>{if(on)out.push(k)})};inputs.forEach(add);return out.join(' ')}

@@ -1,0 +1,4 @@
+import { useRef,useState } from "react";
+import type { ReactNode } from "react";
+import { createPortal } from "react-dom";
+export default function Tooltip({text,children}:{text:string;children:ReactNode}){const ref=useRef<HTMLSpanElement>(null);const[position,setPosition]=useState<{top:number;left:number}|null>(null);const show=()=>{const box=ref.current?.getBoundingClientRect();if(box)setPosition({top:box.top-10,left:box.left+box.width/2})};return <span ref={ref} className="inline-flex" onMouseEnter={show} onFocus={show} onMouseLeave={()=>setPosition(null)} onBlur={()=>setPosition(null)}>{children}{position&&createPortal(<span role="tooltip" className="pointer-events-none fixed z-[9999] -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-lg border border-[#D9B541]/35 bg-[#4A220E] px-2.5 py-1.5 text-xs font-medium text-white shadow-xl shadow-black/30 dark:bg-[#D9B541] dark:text-[#4A220E]" style={position}>{text}</span>,document.body)}</span>}

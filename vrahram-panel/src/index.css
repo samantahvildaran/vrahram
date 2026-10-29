@@ -1,0 +1,359 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: "IRANYekanXFaNum";
+  src: url("/font/IRANYekanXFaNum-Thin-B3kNNEqL.woff2") format("woff2");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IRANYekanXFaNum";
+  src: url("/font/IRANYekanXFaNum-UltraLight-T64OGaPz.woff2") format("woff2");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IRANYekanXFaNum";
+  src: url("/font/IRANYekanXFaNum-Light-C1K6kEyq.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IRANYekanXFaNum";
+  src: url("/font/IRANYekanXFaNum-Regular-NJOSFezJ.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IRANYekanXFaNum";
+  src: url("/font/IRANYekanXFaNum-Medium-DtIGUAVZ.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IRANYekanXFaNum";
+  src: url("/font/IRANYekanXFaNum-DemiBold-DOu07JpD.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IRANYekanXFaNum";
+  src: url("/font/IRANYekanXFaNum-Bold-DnKohisb.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IRANYekanXFaNum";
+  src: url("/font/IRANYekanXFaNum-Heavy-C9uu13u5.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IRANYekanXFaNum";
+  src: url("/font/IRANYekanXFaNum-ExtraBlack-ChhGgIQc.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IranYekan";
+  src: url("/font/Yekan.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IranYekan";
+  src: url("/font/Yekan.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans:
+    "IRANYekanXFaNum", "IranYekan", system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+:root {
+  --vrahram-gold: #D9B541;
+  --vrahram-gold-muted: #F4E7BB;
+  --vrahram-brown: #4A220E;
+  --vrahram-brown-light: #633116;
+  --vrahram-surface: #FFF9EC;
+  --tooltip-bg: #fff;
+  --tooltip-border: #e5e7eb;
+  --tooltip-text: #111827;
+  --circle-text-color: #6b7280;
+  color-scheme: light;
+}
+
+.dark {
+  --tooltip-bg: #161616;
+  --tooltip-border: rgba(30, 30, 30, 0.5);
+  --tooltip-text: #fff;
+  --circle-text-color: #9ca3af;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  min-height: 100%;
+  max-width: 100%;
+  direction: rtl;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  background-color: #f9fafb;
+  color: #111827;
+  font-family:
+    "IRANYekanXFaNum",
+    "IranYekan",
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Tahoma,
+    Arial,
+    sans-serif;
+  font-feature-settings: normal;
+  font-variation-settings: normal;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.dark body {
+  background-color: #0a0a0a;
+  color: #ffffff;
+}
+
+#root {
+  min-height: 100vh;
+  isolation: isolate;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block;
+  max-width: 100%;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+::selection {
+  background-color: rgba(59, 130, 246, 0.25);
+  color: inherit;
+}
+
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #9ca3af transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #9ca3af;
+  border-radius: 999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: #6b7280;
+}
+
+.dark .custom-scrollbar {
+  scrollbar-color: #4b5563 transparent;
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #4b5563;
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: #6b7280;
+}
+
+.inverted {
+  width: 550px;
+  height: 750px;
+  aspect-ratio: 11 / 15;
+  background-color: #000000;
+  clip-path: path(
+    "M0,0H500A50,50 0,0,1 550,50V600A50,50 0,0,1 500,650H500A50,50 0,0,0 450,700V700A50,50 0,0,1 400,750H50A50,50 0,0,1 0,700V150A50,50 0,0,1 50,100H50A50,50 0,0,0 100,50V50A50,50 0,0,1 150,0"
+  );
+}
+
+@media (max-width: 1400px) {
+  .inverted {
+    width: 450px;
+    height: 550px;
+    aspect-ratio: 9 / 11;
+    background-color: #000000;
+    clip-path: path(
+      "M0,0H400A50,50 0,0,1 450,50V400A50,50 0,0,1 400,450H400A50,50 0,0,0 350,500V500A50,50 0,0,1 300,550H50A50,50 0,0,1 0,500V150A50,50 0,0,1 50,100H50A50,50 0,0,0 100,50V50A50,50 0,0,1 150,0"
+    );
+  }
+}
+
+.vrahram-print-header {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+
+  body {
+    background: #fff !important;
+  }
+
+  #root > * {
+    visibility: hidden !important;
+  }
+
+  .vrahram-print-sheet,
+  .vrahram-print-sheet * {
+    visibility: visible !important;
+  }
+
+  .vrahram-print-sheet {
+    position: static;
+    width: 100%;
+    color: #111 !important;
+  }
+
+  .vrahram-print-page {
+    min-height: 281mm;
+    break-after: page;
+    page-break-after: always;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .vrahram-print-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .vrahram-print-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 5mm;
+    padding-bottom: 3mm;
+    border-bottom: 1px solid #b68a20;
+    color: #4a220e;
+    font-size: 10pt;
+  }
+
+  .vrahram-print-header small { color: #6a563e; }
+
+  .vrahram-qr-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 3mm !important;
+  }
+
+  .vrahram-qr-card {
+    break-inside: avoid;
+    min-height: 62mm;
+    padding: 3mm !important;
+    border-color: #b68a20 !important;
+    border-radius: 3mm !important;
+    box-shadow: none !important;
+  }
+
+  .vrahram-print-page--20 .vrahram-qr-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 2.5mm !important;
+  }
+
+  .vrahram-print-page--20 .vrahram-qr-card {
+    min-height: 48mm;
+    padding: 2mm !important;
+  }
+
+  .vrahram-print-page--20 .vrahram-qr-card p:first-child { font-size: 8pt; }
+}
+
+.rich-text { overflow-wrap:anywhere; }
+.rich-text p,.rich-text div { margin-bottom: .8em; }
+.rich-text h2 { font-size:1.5em; font-weight:800; margin:1em 0 .5em; }
+.rich-text h3 { font-size:1.2em; font-weight:700; margin:1em 0 .5em; }
+.rich-text ul { list-style:disc; padding-inline-start:1.5em; margin:.8em 0; }
+.rich-text ol { list-style:decimal; padding-inline-start:1.5em; margin:.8em 0; }
+.rich-text blockquote { border-inline-start:3px solid #B68A20; padding-inline-start:1em; margin:1em 0; }
+.rich-text strong,.rich-text b { font-weight:700; }
+.rich-text > :last-child { margin-bottom:0; }
