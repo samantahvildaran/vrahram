@@ -40,7 +40,7 @@ class DatabaseSeeder extends Seeder
                 [
                     'mobile' => env('VRAHRAM_SUPER_ADMIN_MOBILE', '09000000000'),
                     'name' => env('VRAHRAM_SUPER_ADMIN_NAME', 'مدیر کل زاگرس رایان'),
-                    'password' => Hash::make(env('VRAHRAM_SUPER_ADMIN_PASSWORD', '98009800')),
+                    'password' => Hash::make(env('VRAHRAM_SUPER_ADMIN_PASSWORD') ?: throw new \RuntimeException('VRAHRAM_SUPER_ADMIN_PASSWORD must be set before seeding.')),
                     'has_password' => true,
                     'is_admin' => true,
                     'agency_id' => null,

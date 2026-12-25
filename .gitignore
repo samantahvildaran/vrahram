@@ -26,3 +26,9 @@
 
 # Local deployment bundles
 host-build/
+
+# Local dumps and internal notes
+vrahra_qrdb.sql
+PROJECT_PROGRESS.md
+melat.md
+
