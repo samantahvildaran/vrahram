@@ -1,214 +1,216 @@
-# ورهرام (VRAHRAM)
+# VRAHRAM
 
-سامانه اصالت کالا، فروش و مدیریت نمایندگی برای برند ورهرام. پروژه از سه بخش اصلی تشکیل شده است: API لاراول، پنل مدیر و نمایندگی، و اپ مشتری برای مشاهده محصول، خرید و استعلام QR.
+VRAHRAM is a product-authenticity, sales, and agency-management system. It has three main parts: a Laravel API, an admin and agency panel, and a customer app for browsing products, placing orders, and verifying QR codes.
 
-## امکانات
+## Features
 
-### اپ مشتری (`vrahram-app`)
+### Customer app (`vrahram-app`)
 
-- صفحه اصلی، فهرست محصولات و جزئیات محصول
-- سبد خرید، ثبت سفارش و پرداخت از درگاه ملت
-- فهرست نمایندگی‌ها روی نقشه ایران
-- استعلام اصالت با اسکن QR یا ورود شماره سریال
-- ثبت‌نام و ورود مشتری، پروفایل، تاریخچه استعلام، سفارش‌ها، اعلان و پشتیبانی
-- صفحات درباره ما و تماس با ما
-- نصب به‌صورت PWA
+- Home page, product list, and product details
+- Cart, checkout, and Mellat payment gateway
+- Agency list on an Iran map
+- Authenticity check by QR scan or serial number
+- Customer registration and sign-in, profile, verification history, orders, notifications, and support
+- About and contact pages
+- Installable PWA
 
-### پنل مدیریت و نمایندگی (`vrahram-panel`)
+### Admin and agency panel (`vrahram-panel`)
 
-- داشبورد مدیر و داشبورد محدود به نمایندگی
-- مدیریت محصول، دسته‌بندی، ویژگی و کارگاه
-- مدیریت نمایندگی و کاربران نمایندگی
-- مدیریت مشتری و سفارش
-- ایجاد سری تولید، تولید سریال، چاپ QR و تغییر وضعیت سریال
-- گزارش استعلام و موارد مشکوک
-- پشتیبانی، گزارش‌ها، نقش‌ها و سطح دسترسی
-- تنظیمات عمومی، پیامک، امنیت و پرداخت
-- جداسازی داده نمایندگی در سمت سرور
+- Admin dashboard and agency-scoped dashboard
+- Product, category, feature, and workshop management
+- Agency and agency-user management
+- Customer and order management
+- Production batches, serial generation, QR printing, and serial status changes
+- Verification reports and suspicious cases
+- Support, reports, roles, and permissions
+- General, SMS, security, and payment settings
+- Server-side agency data isolation
 
-### بک‌اند (`vrahram-backend`)
+### Backend (`vrahram-backend`)
 
-- Laravel REST API با Sanctum
-- نقش‌ها و مجوزهای جزئی
-- تولید سریال و توکن QR
-- صف دیتابیس برای تولید دسته‌ای سریال
-- پیامک ملی پیامک برای OTP
-- ثبت لاگ استعلام و تشخیص استعلام مشکوک
+- Laravel REST API with Sanctum
+- Roles and granular permissions
+- Serial and QR token generation
+- Database queue for batch serial generation
+- MeliPayamak SMS for OTP
+- Verification logs and suspicious-check detection
 
-## پشته فناوری
+## Tech stack
 
-| بخش | فناوری |
+| Layer | Technology |
 | --- | --- |
-| اپ مشتری | React 19، TypeScript، Vite، Tailwind CSS 4، React Router |
-| پنل | React 19، TypeScript، Vite، Tailwind CSS 4، React Router |
-| بک‌اند | PHP 8.3+، Laravel 13، Sanctum |
-| پایگاه داده | MySQL |
-| پیامک | ملی پیامک |
-| پرداخت | درگاه به‌پرداخت ملت |
+| Customer app | React 19, TypeScript, Vite, Tailwind CSS 4, React Router |
+| Panel | React 19, TypeScript, Vite, Tailwind CSS 4, React Router |
+| Backend | PHP 8.3+, Laravel 13, Sanctum |
+| Database | MySQL |
+| SMS | MeliPayamak |
+| Payments | Mellat payment gateway |
 
-## ساختار مخزن
+## Repository layout
 
 ```text
 vrahram/
-  vrahram-app/         اپ مشتری، پورت محلی 5173
-  vrahram-panel/       پنل مدیر و نمایندگی، پورت محلی 5174
-  vrahram-backend/     API لاراول
-  DEPLOYMENT.md        راهنمای استقرار
-  FINAL_RELEASE.md     نکات انتشار
+  vrahram-app/         Customer app, local port 5173
+  vrahram-panel/       Admin and agency panel, local port 5174
+  vrahram-backend/     Laravel API
+  DEPLOYMENT.md        Deployment notes
+  FINAL_RELEASE.md     Release notes
 ```
 
-## پیش‌نیازها
+## Requirements
 
-- Node.js 22 یا جدیدتر
-- PHP 8.3 یا جدیدتر
+- Node.js 22 or newer
+- PHP 8.3 or newer
 - Composer 2
-- MySQL 8 یا جدیدتر
-- برای پیامک واقعی: حساب ملی پیامک
-- برای پرداخت واقعی: ترمینال به‌پرداخت ملت
+- MySQL 8 or newer
+- A MeliPayamak account for live SMS
+- A Mellat terminal for live payments
 
-## راه‌اندازی محلی
+## Local setup
 
-### 1. بک‌اند
+### 1. Backend
 
 ```bash
 cd vrahram-backend
-copy .env.example .env
+cp .env.example .env
 composer install
 php artisan key:generate
 ```
 
-در `vrahram-backend/.env` این موارد را تنظیم کنید:
+On Windows, use `copy` instead of `cp`.
 
-- اتصال MySQL
-- آدرس اپ مشتری و پنل
-- رمز Super Admin در `VRAHRAM_SUPER_ADMIN_PASSWORD`
-- در صورت نیاز، اطلاعات ملی پیامک
+Set these values in `vrahram-backend/.env`:
 
-سپس:
+- MySQL connection
+- Customer app and panel URLs
+- Super Admin password in `VRAHRAM_SUPER_ADMIN_PASSWORD`
+- MeliPayamak credentials, if needed
+
+Then:
 
 ```bash
 php artisan migrate --seed
 php artisan serve
 ```
 
-API به‌صورت پیش‌فرض روی `http://localhost:8000` بالا می‌آید.
+The API starts at `http://localhost:8000` by default.
 
-ورود پنل با نام کاربری Super Admin انجام می‌شود. نام کاربری پیش‌فرض در `.env.example` آمده است. رمز را فقط در `.env` قرار دهید.
+Panel sign-in uses the Super Admin username. The default username is in `.env.example`. Set the password only in `.env`.
 
-برای تولید سریال در محیط واقعی، worker صف را هم اجرا کنید:
+For serial generation in a real environment, also run the queue worker:
 
 ```bash
 php artisan queue:work database --sleep=2 --tries=3 --timeout=120
 ```
 
-### 2. اپ مشتری
+### 2. Customer app
 
 ```bash
 cd vrahram-app
-copy .env.example .env
+cp .env.example .env
 npm install
 npm run dev
 ```
 
-اپ روی `http://localhost:5173` اجرا می‌شود.
+The app runs at `http://localhost:5173`.
 
-### 3. پنل
+### 3. Panel
 
 ```bash
 cd vrahram-panel
-copy .env.example .env
+cp .env.example .env
 npm install
 npm run dev
 ```
 
-پنل روی `http://localhost:5174` اجرا می‌شود.
+The panel runs at `http://localhost:5174`.
 
-## متغیرهای محیطی
+## Environment variables
 
-### بک‌اند
+### Backend
 
-| متغیر | کاربرد |
+| Variable | Purpose |
 | --- | --- |
-| `APP_URL` | آدرس عمومی API |
-| `VRAHRAM_CUSTOMER_URL` | آدرس اپ مشتری |
-| `VRAHRAM_PANEL_URL` | آدرس پنل |
-| `CORS_ALLOWED_ORIGINS` | مبدأهای مجاز فرانت |
-| `DB_*` | اتصال MySQL |
-| `VRAHRAM_SUPER_ADMIN_USERNAME` | نام کاربری مدیر کل |
-| `VRAHRAM_SUPER_ADMIN_PASSWORD` | رمز مدیر کل |
-| `VRAHRAM_SUPER_ADMIN_MOBILE` | موبایل مدیر کل |
-| `MELIPAYAMAK_TEST_MODE` | حالت آزمایشی پیامک |
-| `MELIPAYAMAK_USERNAME` | نام کاربری ملی پیامک |
-| `MELIPAYAMAK_PASSWORD` | رمز ملی پیامک |
-| `MELIPAYAMAK_OTP_PATTERN` | کد الگوی OTP |
-| `VRAHRAM_BATCH_GENERATION_ASYNC` | تولید ناهمگام سریال |
+| `APP_URL` | Public API URL |
+| `VRAHRAM_CUSTOMER_URL` | Customer app URL |
+| `VRAHRAM_PANEL_URL` | Panel URL |
+| `CORS_ALLOWED_ORIGINS` | Allowed frontend origins |
+| `DB_*` | MySQL connection |
+| `VRAHRAM_SUPER_ADMIN_USERNAME` | Super Admin username |
+| `VRAHRAM_SUPER_ADMIN_PASSWORD` | Super Admin password |
+| `VRAHRAM_SUPER_ADMIN_MOBILE` | Super Admin mobile number |
+| `MELIPAYAMAK_TEST_MODE` | SMS test mode |
+| `MELIPAYAMAK_USERNAME` | MeliPayamak username |
+| `MELIPAYAMAK_PASSWORD` | MeliPayamak password |
+| `MELIPAYAMAK_OTP_PATTERN` | OTP pattern code |
+| `VRAHRAM_BATCH_GENERATION_ASYNC` | Asynchronous serial generation |
 
-### فرانت‌ها
+### Frontends
 
-| متغیر | کاربرد |
+| Variable | Purpose |
 | --- | --- |
-| `VITE_API_BASE_URL` | آدرس API، معمولاً `http://localhost:8000/api` در محیط محلی |
-| `VITE_API_MEDIA_URL` | آدرس فایل‌های media در صورت نیاز |
+| `VITE_API_BASE_URL` | API URL, usually `http://localhost:8000/api` locally |
+| `VITE_API_MEDIA_URL` | Media URL, if needed |
 
-مقادیر واقعی را فقط در `.env` بگذارید.
+Keep real values only in `.env`.
 
-## مسیرهای اصلی
+## Main routes
 
-### اپ مشتری
+### Customer app
 
-| مسیر | صفحه |
+| Route | Page |
 | --- | --- |
-| `/` | خانه |
-| `/products` | محصولات |
-| `/cart` | سبد خرید |
-| `/verify` | استعلام اصالت |
-| `/scanner` | اسکن QR |
-| `/agencies` | نمایندگی‌ها |
-| `/auth` | ورود و ثبت‌نام |
-| `/orders` | سفارش‌ها |
-| `/support` | پشتیبانی |
+| `/` | Home |
+| `/products` | Products |
+| `/cart` | Cart |
+| `/verify` | Authenticity check |
+| `/scanner` | QR scanner |
+| `/agencies` | Agencies |
+| `/auth` | Sign in and registration |
+| `/orders` | Orders |
+| `/support` | Support |
 
-### پنل مدیر
+### Admin panel
 
-| مسیر | صفحه |
+| Route | Page |
 | --- | --- |
-| `/admin/dashboard` | داشبورد |
-| `/admin/products/list` | محصولات |
-| `/admin/agencies/list` | نمایندگی‌ها |
-| `/admin/production/batches` | سری‌های تولید |
-| `/admin/production/serials` | سریال‌ها |
-| `/admin/production/print` | چاپ QR |
-| `/admin/orders` | سفارش‌ها |
-| `/admin/verifications` | استعلام‌ها |
-| `/admin/settings/payment` | تنظیمات پرداخت |
+| `/admin/dashboard` | Dashboard |
+| `/admin/products/list` | Products |
+| `/admin/agencies/list` | Agencies |
+| `/admin/production/batches` | Production batches |
+| `/admin/production/serials` | Serials |
+| `/admin/production/print` | QR printing |
+| `/admin/orders` | Orders |
+| `/admin/verifications` | Verifications |
+| `/admin/settings/payment` | Payment settings |
 
-کاربر نمایندگی بعد از ورود به مسیرهای `/agency/...` هدایت می‌شود و فقط داده همان نمایندگی را می‌بیند.
+Agency users are sent to `/agency/...` after sign-in and can see only that agency's data.
 
 ## API
 
-مسیرهای عمومی نمونه:
+Public examples:
 
-| Method | Path | توضیح |
+| Method | Path | Description |
 | --- | --- | --- |
-| POST | `/api/login/send-otp` | ارسال کد ورود پنل |
-| POST | `/api/verify/token` | استعلام با توکن QR |
-| POST | `/api/verify/serial` | استعلام با شماره سریال |
-| GET | `/api/app/products` | فهرست محصولات اپ |
-| POST | `/api/app/login` | ورود مشتری |
-| POST | `/api/payments/mellat/callback` | بازگشت از درگاه ملت |
+| POST | `/api/login/send-otp` | Send a panel sign-in code |
+| POST | `/api/verify/token` | Verify a QR token |
+| POST | `/api/verify/serial` | Verify a serial number |
+| GET | `/api/app/products` | Customer product list |
+| POST | `/api/app/login` | Customer sign-in |
+| POST | `/api/payments/mellat/callback` | Mellat payment callback |
 
-مسیرهای مدیر با پیشوند `/api/admin` و مسیرهای نمایندگی با پیشوند `/api/agency` هستند. فهرست کامل در `vrahram-backend/routes/api.php` است.
+Admin routes use the `/api/admin` prefix. Agency routes use the `/api/agency` prefix. The full list is in `vrahram-backend/routes/api.php`.
 
-درخواست‌های محافظت‌شده به این هدر نیاز دارند:
+Protected requests require:
 
 ```http
 Authorization: Bearer <token>
 Accept: application/json
 ```
 
-## ساخت نسخه Production
+## Production build
 
-بک‌اند:
+Backend:
 
 ```bash
 cd vrahram-backend
@@ -220,37 +222,37 @@ php artisan config:cache
 php artisan route:cache
 ```
 
-Document root باید روی `vrahram-backend/public` باشد.
+The document root must point to `vrahram-backend/public`.
 
-اپ مشتری و پنل:
+Customer app and panel:
 
 ```bash
 npm ci
 npm run build
 ```
 
-خروجی هر فرانت در پوشه `dist` همان پروژه ساخته می‌شود. برای مسیرهای React باید fallback به `index.html` فعال باشد.
+Each frontend build is written to that project's `dist` folder. React routes need a fallback to `index.html`.
 
-جزئیات استقرار، صف، پشتیبان‌گیری و چک‌لیست انتشار در `DEPLOYMENT.md` آمده است.
+Deployment, queue, backup, and release notes are in `DEPLOYMENT.md`.
 
-## تست
+## Tests
 
 ```bash
 cd vrahram-backend
 php artisan test
 ```
 
-برای فرانت‌ها:
+Frontends:
 
 ```bash
 npm run lint
 npm run build
 ```
 
-## امنیت
+## Security
 
-- فایل‌های `.env` و dump دیتابیس را داخل مخزن نگذارید.
-- رمز Super Admin، پیامک و درگاه پرداخت را فقط در محیط سرور تنظیم کنید.
-- بعد از نصب، رمز مدیر کل را عوض کنید.
-- در production مقدار `APP_DEBUG=false` باشد و HTTPS فعال شود.
-- پشتیبان دیتابیس را خارج از سرور اصلی نگه دارید.
+- Do not commit `.env` files or database dumps.
+- Keep the Super Admin, SMS, and payment credentials on the server only.
+- Change the Super Admin password after installation.
+- Set `APP_DEBUG=false` and enable HTTPS in production.
+- Store database backups outside the main server.
